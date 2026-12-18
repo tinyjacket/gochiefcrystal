@@ -62,6 +62,32 @@ void compute_nmea_xor_checksum() {
     (void)result;
 }
 
+void transpose_rectangular_matrix() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+    std::size_t rows = m.size(), cols = m[0].size();
+    std::vector<std::vector<int>> t(cols, std::vector<int>(rows, 0));
+    for (std::size_t r = 0; r < rows; ++r)
+        for (std::size_t c = 0; c < cols; ++c) t[c][r] = m[r][c];
+    int checksum = 0;
+    for (std::size_t r = 0; r < cols; ++r) checksum += t[r].front() * static_cast<int>(r + 1) - t[r].back();
+    int result = checksum;
+    (void)result;
+}
+
+void decompose_prime_factors() {
+    int value = 7560;
+    std::vector<int> factors;
+    for (int p = 2; p * p <= value; ++p) {
+        while (value % p == 0) {
+            factors.push_back(p);
+            value /= p;
+        }
+    }
+    if (value > 1) factors.push_back(value);
+    std::size_t count = factors.size();
+    (void)count;
+}
+
 extern "C" int vivid_ripple();
 extern "C" void silver_meadow();
 extern "C" void amber_canyon();
@@ -73,9 +99,12 @@ int main() {
     detect_hdlc_flag_pattern();
     parse_decimal_string_to_int();
     compute_nmea_xor_checksum();
+    transpose_rectangular_matrix();
+    decompose_prime_factors();
     silver_meadow();
     amber_canyon();
     bright_bridge();
     verdant_willow();
+    return vivid_ripple();
     return vivid_ripple();
 }
