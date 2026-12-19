@@ -152,6 +152,40 @@ void find_longest_increasing_run() {
     (void)longest;
 }
 
+void judge_circle_moves() {
+    std::string moves = "UDLRUD";
+    int x = 0, y = 0;
+    for (char c : moves) {
+        switch (c) {
+            case 'U': ++y; break;
+            case 'D': --y; break;
+            case 'L': --x; break;
+            case 'R': ++x; break;
+            default: break;
+        }
+    }
+    bool back_to_origin = (x == 0 && y == 0);
+    int manhattan = (x < 0 ? -x : x) + (y < 0 ? -y : y);
+    (void)back_to_origin;
+    (void)manhattan;
+}
+
+void find_saddle_points() {
+    int m[3][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+    int saddle_count = 0;
+    int saddle_sum = 0;
+    for (int r = 0; r < 3; ++r) {
+        for (int c = 0; c < 4; ++c) {
+            bool row_min = true, col_max = true;
+            for (int k = 0; k < 4; ++k) if (m[r][k] < m[r][c]) row_min = false;
+            for (int k = 0; k < 3; ++k) if (m[k][c] > m[r][c]) col_max = false;
+            if (row_min && col_max) { saddle_count++; saddle_sum += m[r][c]; }
+        }
+    }
+    int result = saddle_count * 100 + saddle_sum;
+    (void)result;
+}
+
 extern "C" int vivid_ripple();
 extern "C" void silver_meadow();
 extern "C" void amber_canyon();
@@ -169,6 +203,8 @@ int main() {
     quickselect_kth_smallest();
     count_change_combinations();
     find_longest_increasing_run();
+    judge_circle_moves();
+    find_saddle_points();
     silver_meadow();
     amber_canyon();
     bright_bridge();
