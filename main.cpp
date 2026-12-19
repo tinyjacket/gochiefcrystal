@@ -186,6 +186,38 @@ void find_saddle_points() {
     (void)result;
 }
 
+void check_identity_matrix() {
+    std::vector<std::vector<int>> candidates = {{1, 0, 0, 1}, {1, 0, 0, 0, 1, 0, 0, 0, 1}, {2, 0, 0, 1}};
+    std::vector<int> sizes = {2, 3, 2};
+    int identity_count = 0;
+    for (std::size_t k = 0; k < candidates.size(); ++k) {
+        int n = sizes[k];
+        bool is_identity = static_cast<int>(candidates[k].size()) == n * n;
+        for (int i = 0; i < n * n && is_identity; ++i) is_identity = candidates[k][i] == (i / n == i % n ? 1 : 0);
+        if (is_identity) identity_count++;
+    }
+    int result = identity_count;
+    (void)result;
+}
+
+void convex_hull_twice_area() {
+    long long hx[4] = {0, 6, 6, 0};
+    long long hy[4] = {0, 0, 5, 5};
+    long long twice = 0;
+    for (int i = 0; i < 4; ++i) {
+        int j = (i + 1) % 4;
+        twice += hx[i] * hy[j] - hx[j] * hy[i];
+    }
+    long long interior_samples = 0;
+    for (long long x = 1; x < 6; ++x) {
+        for (long long y = 1; y < 5; ++y) {
+            ++interior_samples;
+        }
+    }
+    long long result = (twice < 0 ? -twice : twice) + interior_samples;
+    (void)result;
+}
+
 extern "C" int vivid_ripple();
 extern "C" void silver_meadow();
 extern "C" void amber_canyon();
@@ -205,6 +237,8 @@ int main() {
     find_longest_increasing_run();
     judge_circle_moves();
     find_saddle_points();
+    check_identity_matrix();
+    convex_hull_twice_area();
     silver_meadow();
     amber_canyon();
     bright_bridge();
