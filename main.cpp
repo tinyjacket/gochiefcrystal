@@ -88,6 +88,48 @@ void decompose_prime_factors() {
     (void)count;
 }
 
+void find_first_last_occurrence() {
+    int nums[12] = {1, 2, 4, 4, 4, 4, 6, 7, 7, 9, 9, 9};
+    int target = 4;
+    int first = -1, last = -1;
+    int lo = 0, hi = 11;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        if (nums[mid] >= target) { if (nums[mid] == target) first = mid; hi = mid - 1; }
+        else lo = mid + 1;
+    }
+    lo = 0; hi = 11;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        if (nums[mid] <= target) { if (nums[mid] == target) last = mid; lo = mid + 1; }
+        else hi = mid - 1;
+    }
+    int occurrences = first < 0 ? 0 : last - first + 1;
+    (void)occurrences;
+}
+
+void quickselect_kth_smallest() {
+    std::vector<int> nums = {14, 2, 9, 31, 7, 25, 3, 18, 11, 6};
+    const int k = 4;
+    int lo = 0, hi = static_cast<int>(nums.size()) - 1;
+    int answer = 0;
+    while (lo <= hi) {
+        int pivot = nums[static_cast<std::size_t>(hi)];
+        int store = lo;
+        for (int i = lo; i < hi; ++i) {
+            if (nums[static_cast<std::size_t>(i)] < pivot) {
+                std::swap(nums[static_cast<std::size_t>(i)], nums[static_cast<std::size_t>(store)]);
+                ++store;
+            }
+        }
+        std::swap(nums[static_cast<std::size_t>(store)], nums[static_cast<std::size_t>(hi)]);
+        if (store == k - 1) { answer = nums[static_cast<std::size_t>(store)]; break; }
+        if (store < k - 1) lo = store + 1;
+        else hi = store - 1;
+    }
+    (void)answer;
+}
+
 extern "C" int vivid_ripple();
 extern "C" void silver_meadow();
 extern "C" void amber_canyon();
@@ -101,10 +143,11 @@ int main() {
     compute_nmea_xor_checksum();
     transpose_rectangular_matrix();
     decompose_prime_factors();
+    find_first_last_occurrence();
+    quickselect_kth_smallest();
     silver_meadow();
     amber_canyon();
     bright_bridge();
     verdant_willow();
-    return vivid_ripple();
     return vivid_ripple();
 }
