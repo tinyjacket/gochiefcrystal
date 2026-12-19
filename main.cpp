@@ -130,6 +130,28 @@ void quickselect_kth_smallest() {
     (void)answer;
 }
 
+void count_change_combinations() {
+    std::vector<int> coins = {2, 5, 10};
+    int amount = 40;
+    std::vector<long long> ways(static_cast<std::size_t>(amount + 1), 0);
+    ways[0] = 1;
+    for (int coin : coins) {
+        for (int v = coin; v <= amount; ++v) ways[v] += ways[v - coin];
+    }
+    long long result = ways[amount];
+    (void)result;
+}
+
+void find_longest_increasing_run() {
+    std::vector<int> seq = {1, 2, 5, 3, 4, 6, 7, 8, 2, 9};
+    int current = 1, longest = 1;
+    for (std::size_t i = 1; i < seq.size(); ++i) {
+        current = seq[i] > seq[i - 1] ? current + 1 : 1;
+        longest = current > longest ? current : longest;
+    }
+    (void)longest;
+}
+
 extern "C" int vivid_ripple();
 extern "C" void silver_meadow();
 extern "C" void amber_canyon();
@@ -145,6 +167,8 @@ int main() {
     decompose_prime_factors();
     find_first_last_occurrence();
     quickselect_kth_smallest();
+    count_change_combinations();
+    find_longest_increasing_run();
     silver_meadow();
     amber_canyon();
     bright_bridge();
