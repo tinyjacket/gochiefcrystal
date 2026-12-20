@@ -218,6 +218,30 @@ void convex_hull_twice_area() {
     (void)result;
 }
 
+void locate_single_missing_number() {
+    std::vector<unsigned int> present = {0u, 1u, 2u, 3u, 5u, 6u, 7u};
+    unsigned int combined = 0u;
+    for (unsigned int i = 0; i <= present.size(); ++i) {
+        combined ^= i;
+    }
+    for (unsigned int value : present) {
+        combined ^= value;
+    }
+    unsigned int result = combined;
+    (void)result;
+}
+
+void minimum_branchless() {
+    int a = -25;
+    int b = 13;
+    int diff = a - b;
+    int smaller = b + (diff & (diff >> 31));
+    int c = 7;
+    int diff2 = smaller - c;
+    int result = c + (diff2 & (diff2 >> 31));
+    (void)result;
+}
+
 extern "C" int vivid_ripple();
 extern "C" void silver_meadow();
 extern "C" void amber_canyon();
@@ -239,6 +263,8 @@ int main() {
     find_saddle_points();
     check_identity_matrix();
     convex_hull_twice_area();
+    locate_single_missing_number();
+    minimum_branchless();
     silver_meadow();
     amber_canyon();
     bright_bridge();
