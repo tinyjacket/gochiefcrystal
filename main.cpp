@@ -286,6 +286,36 @@ void count_components_union_find() {
     (void)result;
 }
 
+void build_suffix_sums() {
+    int values[7] = {1, 3, 5, 7, 9, 11, 13};
+    long long suffix[8] = {0};
+    for (int i = 6; i >= 0; --i) suffix[i] = suffix[i + 1] + values[i];
+    long long tail_from_three = suffix[3];
+    (void)tail_from_three;
+}
+
+void encode_base32_text() {
+    std::string data = "foobar";
+    const std::string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    std::string encoded;
+    unsigned int buffer = 0u;
+    int bits = 0;
+    for (char ch : data) {
+        buffer = (buffer << 8) | static_cast<unsigned char>(ch);
+        bits += 8;
+        while (bits >= 5) {
+            bits -= 5;
+            encoded += alphabet[(buffer >> bits) & 0x1Fu];
+        }
+    }
+    if (bits > 0) encoded += alphabet[(buffer << (5 - bits)) & 0x1Fu];
+    while (encoded.size() % 8 != 0) {
+        encoded += '=';
+    }
+    std::size_t result = encoded.size();
+    (void)result;
+}
+
 extern "C" int vivid_ripple();
 extern "C" void silver_meadow();
 extern "C" void amber_canyon();
@@ -311,6 +341,8 @@ int main() {
     minimum_branchless();
     josephus_survivor_iterative();
     count_components_union_find();
+    build_suffix_sums();
+    encode_base32_text();
     silver_meadow();
     amber_canyon();
     bright_bridge();
