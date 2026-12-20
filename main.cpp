@@ -242,6 +242,50 @@ void minimum_branchless() {
     (void)result;
 }
 
+void josephus_survivor_iterative() {
+    int n = 41, k = 3;
+    int survivor = 0;
+    for (int size = 2; size <= n; ++size) survivor = (survivor + k) % size;
+    int counted = 0;
+    std::vector<bool> alive(static_cast<std::size_t>(n), true);
+    int pos = -1;
+    while (counted < n - 1) {
+        int hops = 0;
+        while (hops < k) {
+            pos = (pos + 1) % n;
+            if (alive[pos]) hops++;
+        }
+        alive[pos] = false;
+        counted++;
+    }
+    int remaining = 0;
+    for (int i = 0; i < n; ++i) if (alive[i]) remaining = i;
+    int result = survivor == remaining ? survivor : -1;
+    (void)result;
+}
+
+void count_components_union_find() {
+    const int n = 8;
+    std::vector<int> parent(n), rank_of(n, 0);
+    for (int i = 0; i < n; ++i) parent[i] = i;
+    auto find_root = [&](int x) {
+        while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+        return x;
+    };
+    std::vector<std::pair<int, int>> edges = {{0, 1}, {1, 2}, {3, 4}, {5, 6}, {6, 7}, {2, 0}};
+    for (auto [a, b] : edges) {
+        int ra = find_root(a), rb = find_root(b);
+        if (ra == rb) continue;
+        if (rank_of[ra] < rank_of[rb]) std::swap(ra, rb);
+        parent[rb] = ra;
+        if (rank_of[ra] == rank_of[rb]) rank_of[ra]++;
+    }
+    int components = 0;
+    for (int i = 0; i < n; ++i) if (find_root(i) == i) components++;
+    int result = components;
+    (void)result;
+}
+
 extern "C" int vivid_ripple();
 extern "C" void silver_meadow();
 extern "C" void amber_canyon();
@@ -265,6 +309,8 @@ int main() {
     convex_hull_twice_area();
     locate_single_missing_number();
     minimum_branchless();
+    josephus_survivor_iterative();
+    count_components_union_find();
     silver_meadow();
     amber_canyon();
     bright_bridge();
