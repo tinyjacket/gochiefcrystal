@@ -316,6 +316,33 @@ void encode_base32_text() {
     (void)result;
 }
 
+void check_palindrome_ignoring_case_punct() {
+    std::string phrase = "A man, a plan, a canal: Panama";
+    std::string cleaned;
+    for (char c : phrase) {
+        if (c >= 'A' && c <= 'Z') cleaned.push_back(static_cast<char>(c + 32));
+        else if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')) cleaned.push_back(c);
+    }
+    bool palindrome = true;
+    for (std::size_t l = 0, r = cleaned.size(); l < r; ++l) {
+        --r;
+        if (cleaned[l] != cleaned[r]) { palindrome = false; break; }
+    }
+    (void)palindrome;
+}
+
+void check_alternating_bits() {
+    unsigned int value = 0b01010101u;
+    unsigned int shifted = value ^ (value >> 1);
+    bool alternating = value != 0u && (shifted & (shifted + 1u)) == 0u;
+    int transitions = 0;
+    for (int bit = 1; bit < 8; ++bit) {
+        transitions += ((value >> bit) & 1u) != ((value >> (bit - 1)) & 1u) ? 1 : 0;
+    }
+    int result = alternating ? transitions : 0;
+    (void)result;
+}
+
 extern "C" int vivid_ripple();
 extern "C" void silver_meadow();
 extern "C" void amber_canyon();
@@ -343,6 +370,8 @@ int main() {
     count_components_union_find();
     build_suffix_sums();
     encode_base32_text();
+    check_palindrome_ignoring_case_punct();
+    check_alternating_bits();
     silver_meadow();
     amber_canyon();
     bright_bridge();
