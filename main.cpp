@@ -62,18 +62,6 @@ void compute_nmea_xor_checksum() {
     (void)result;
 }
 
-void transpose_rectangular_matrix() {
-    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
-    std::size_t rows = m.size(), cols = m[0].size();
-    std::vector<std::vector<int>> t(cols, std::vector<int>(rows, 0));
-    for (std::size_t r = 0; r < rows; ++r)
-        for (std::size_t c = 0; c < cols; ++c) t[c][r] = m[r][c];
-    int checksum = 0;
-    for (std::size_t r = 0; r < cols; ++r) checksum += t[r].front() * static_cast<int>(r + 1) - t[r].back();
-    int result = checksum;
-    (void)result;
-}
-
 void decompose_prime_factors() {
     int value = 7560;
     std::vector<int> factors;
@@ -318,7 +306,6 @@ int main() {
     detect_hdlc_flag_pattern();
     parse_decimal_string_to_int();
     compute_nmea_xor_checksum();
-    transpose_rectangular_matrix();
     decompose_prime_factors();
     find_first_last_occurrence();
     quickselect_kth_smallest();
