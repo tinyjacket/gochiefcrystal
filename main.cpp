@@ -186,20 +186,6 @@ void find_saddle_points() {
     (void)result;
 }
 
-void check_identity_matrix() {
-    std::vector<std::vector<int>> candidates = {{1, 0, 0, 1}, {1, 0, 0, 0, 1, 0, 0, 0, 1}, {2, 0, 0, 1}};
-    std::vector<int> sizes = {2, 3, 2};
-    int identity_count = 0;
-    for (std::size_t k = 0; k < candidates.size(); ++k) {
-        int n = sizes[k];
-        bool is_identity = static_cast<int>(candidates[k].size()) == n * n;
-        for (int i = 0; i < n * n && is_identity; ++i) is_identity = candidates[k][i] == (i / n == i % n ? 1 : 0);
-        if (is_identity) identity_count++;
-    }
-    int result = identity_count;
-    (void)result;
-}
-
 void convex_hull_twice_area() {
     long long hx[4] = {0, 6, 6, 0};
     long long hy[4] = {0, 0, 5, 5};
@@ -239,28 +225,6 @@ void minimum_branchless() {
     int c = 7;
     int diff2 = smaller - c;
     int result = c + (diff2 & (diff2 >> 31));
-    (void)result;
-}
-
-void josephus_survivor_iterative() {
-    int n = 41, k = 3;
-    int survivor = 0;
-    for (int size = 2; size <= n; ++size) survivor = (survivor + k) % size;
-    int counted = 0;
-    std::vector<bool> alive(static_cast<std::size_t>(n), true);
-    int pos = -1;
-    while (counted < n - 1) {
-        int hops = 0;
-        while (hops < k) {
-            pos = (pos + 1) % n;
-            if (alive[pos]) hops++;
-        }
-        alive[pos] = false;
-        counted++;
-    }
-    int remaining = 0;
-    for (int i = 0; i < n; ++i) if (alive[i]) remaining = i;
-    int result = survivor == remaining ? survivor : -1;
     (void)result;
 }
 
@@ -362,11 +326,9 @@ int main() {
     find_longest_increasing_run();
     judge_circle_moves();
     find_saddle_points();
-    check_identity_matrix();
     convex_hull_twice_area();
     locate_single_missing_number();
     minimum_branchless();
-    josephus_survivor_iterative();
     count_components_union_find();
     build_suffix_sums();
     encode_base32_text();
