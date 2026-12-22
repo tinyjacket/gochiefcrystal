@@ -277,6 +277,32 @@ void check_alternating_bits() {
     (void)result;
 }
 
+void transpose_rectangular_matrix() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+    std::size_t rows = m.size(), cols = m[0].size();
+    std::vector<std::vector<int>> t(cols, std::vector<int>(rows, 0));
+    for (std::size_t r = 0; r < rows; ++r)
+        for (std::size_t c = 0; c < cols; ++c) t[c][r] = m[r][c];
+    int checksum = 0;
+    for (std::size_t r = 0; r < cols; ++r) checksum += t[r].front() * static_cast<int>(r + 1) - t[r].back();
+    int result = checksum;
+    (void)result;
+}
+
+void check_identity_matrix() {
+    std::vector<std::vector<int>> candidates = {{1, 0, 0, 1}, {1, 0, 0, 0, 1, 0, 0, 0, 1}, {2, 0, 0, 1}};
+    std::vector<int> sizes = {2, 3, 2};
+    int identity_count = 0;
+    for (std::size_t k = 0; k < candidates.size(); ++k) {
+        int n = sizes[k];
+        bool is_identity = static_cast<int>(candidates[k].size()) == n * n;
+        for (int i = 0; i < n * n && is_identity; ++i) is_identity = candidates[k][i] == (i / n == i % n ? 1 : 0);
+        if (is_identity) identity_count++;
+    }
+    int result = identity_count;
+    (void)result;
+}
+
 extern "C" int vivid_ripple();
 extern "C" void silver_meadow();
 extern "C" void amber_canyon();
@@ -302,6 +328,8 @@ int main() {
     encode_base32_text();
     check_palindrome_ignoring_case_punct();
     check_alternating_bits();
+    transpose_rectangular_matrix();
+    check_identity_matrix();
     silver_meadow();
     amber_canyon();
     bright_bridge();
